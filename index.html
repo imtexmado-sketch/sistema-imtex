@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>IMTEX | Administración</title>
+    <meta name="description" content="Sistema administrativo para constructora IMTEX" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23ef8b3a%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2238%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22white%22>I</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="loginScreen" class="login-screen">
+      <div class="login-brand">
+        <div class="brand-mark">I</div>
+        <div>
+          <span>IMTEX</span>
+          <small>Administración</small>
+        </div>
+      </div>
+      <div class="login-card">
+        <div class="login-heading">
+          <p class="eyebrow">Acceso al sistema</p>
+          <h1>Bienvenido</h1>
+          <p>Ingresa tus datos para continuar.</p>
+        </div>
+        <form id="loginForm" action="javascript:void(0)" method="post">
+          <label>
+            <span>Correo electrónico</span>
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="nombre@empresa.com" required />
+          </label>
+          <label>
+            <span>Contraseña</span>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          </label>
+          <p id="loginError" class="form-error" role="alert"></p>
+          <button class="primary-button login-button" type="submit">Ingresar</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="app" class="app-shell" hidden>
+      <aside class="sidebar">
+        <button class="brand" type="button" data-view="dashboard" aria-label="Ir al resumen">
+          <div class="brand-mark">I</div>
+          <div>
+            <strong>IMTEX</strong>
+            <small>Administración</small>
+          </div>
+        </button>
+
+        <nav id="mainNav" class="main-nav" aria-label="Navegación principal">
+          <button class="nav-item active" type="button" data-view="dashboard">
+            <span class="nav-icon">▦</span><span>Resumen</span>
+          </button>
+          <button class="nav-item" type="button" data-view="machines">
+            <span class="nav-icon">♟</span><span>Máquinas</span>
+          </button>
+          <button class="nav-item" type="button" data-view="filters">
+            <span class="nav-icon">◫</span><span>Cambio de filtros</span>
+          </button>
+          <button class="nav-item" type="button" data-view="repairs">
+            <span class="nav-icon">⌁</span><span>Reparaciones</span>
+          </button>
+          <button class="nav-item" type="button" data-view="projects">
+            <span class="nav-icon">◇</span><span>Obras</span>
+          </button>
+          <button class="nav-item" type="button" data-view="finance">
+            <span class="nav-icon">↗</span><span>Finanzas</span>
+          </button>
+          <button class="nav-item" type="button" data-view="inventory">
+            <span class="nav-icon">▤</span><span>Inventario</span>
+          </button>
+          <button class="nav-item" type="button" data-view="pending">
+            <span class="nav-icon">✓</span><span>Pendientes</span>
+            <b id="pendingBadge" class="nav-badge" hidden>0</b>
+          </button>
+        </nav>
+
+        <button id="logoutButton" class="logout-button" type="button">
+          <span class="nav-icon">↪</span><span>Cerrar sesión</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p id="headerEyebrow" class="header-eyebrow">Panel general</p>
+            <h1 id="headerTitle">Resumen</h1>
+          </div>
+          <div class="topbar-actions">
+            <button id="notificationButton" class="icon-button" type="button" aria-label="Pendientes urgentes">!</button>
+            <div class="user-avatar" id="userInitials" title="Usuario">IM</div>
+          </div>
+        </header>
+
+        <section id="viewContainer" class="view-container"></section>
+      </main>
+    </div>
+
+    <div id="modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <header class="modal-header">
+          <div>
+            <p id="modalEyebrow" class="eyebrow">Nuevo registro</p>
+            <h2 id="modalTitle">Agregar</h2>
+          </div>
+          <button id="closeModal" class="icon-button" type="button" aria-label="Cerrar">×</button>
+        </header>
+        <form id="modalForm" class="modal-form"></form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js?v=20261218"></script>
+  </body>
+</html>
