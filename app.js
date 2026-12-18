@@ -203,10 +203,42 @@ function updatePendingBadge() {
 
 document.querySelector("#mainNav").addEventListener("click", (event) => {
   const button = event.target.closest("[data-view]");
-  if (button) navigate(button.dataset.view);
+  if (button) {
+    navigate(button.dataset.view);
+    closeMobileMenu();
+  }
 });
-document.querySelector(".brand").addEventListener("click", () => navigate("dashboard"));
-document.querySelector("#notificationButton").addEventListener("click", () => navigate("pending"));
+document.querySelector(".brand").addEventListener("click", () => {
+  navigate("dashboard");
+  closeMobileMenu();
+});
+document.querySelector("#notificationButton").addEventListener("click", () => {
+  navigate("pending");
+  closeMobileMenu();
+});
+
+const mobileMenuButton = document.querySelector("#mobileMenuButton");
+const mobileMenuBackdrop = document.querySelector("#mobileMenuBackdrop");
+const sidebar = document.querySelector(".sidebar");
+
+function openMobileMenu() {
+  sidebar.classList.add("open");
+  mobileMenuBackdrop.hidden = false;
+  mobileMenuButton.setAttribute("aria-expanded", "true");
+  mobileMenuButton.setAttribute("aria-label", "Cerrar menú");
+}
+
+function closeMobileMenu() {
+  sidebar.classList.remove("open");
+  mobileMenuBackdrop.hidden = true;
+  mobileMenuButton.setAttribute("aria-expanded", "false");
+  mobileMenuButton.setAttribute("aria-label", "Abrir menú");
+}
+
+mobileMenuButton.addEventListener("click", () => {
+  sidebar.classList.contains("open") ? closeMobileMenu() : openMobileMenu();
+});
+mobileMenuBackdrop.addEventListener("click", closeMobileMenu);
 
 function navigate(view) {
   currentView = view;
@@ -919,4 +951,5 @@ closeModal();
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !modal.hidden) closeModal();
+  if (event.key === "Escape" && sidebar?.classList.contains("open")) closeMobileMenu();
 });
